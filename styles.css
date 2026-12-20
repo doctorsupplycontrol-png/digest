@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tabbar {
   display: flex;
   justify-content: space-around;
-  padding: 8px 12px calc(var(--safe-bottom) + 8px);
+  padding: 6px 12px calc(var(--safe-bottom) + 2px);
   background: rgba(21, 25, 35, 0.9);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
