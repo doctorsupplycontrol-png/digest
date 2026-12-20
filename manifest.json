@@ -1,0 +1,11 @@
+{
+  "name": "Digest",
+  "short_name": "Digest",
+  "description": "Personalized news, in an app-like reader.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12"
+}

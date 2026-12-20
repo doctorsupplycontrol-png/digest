@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Digest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Digest</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <h1 id="screen-title">For You</h1>
+      <button id="refresh-btn" class="icon-btn" aria-label="Refresh feed">&#x21bb;</button>
+    </header>
+
+    <main id="screen" class="screen" aria-live="polite"></main>
+
+    <nav class="tabbar" role="tablist">
+      <button class="tab is-active" data-tab="feed" role="tab">
+        <span class="tab-icon">&#9783;</span><span>For You</span>
+      </button>
+      <button class="tab" data-tab="topics" role="tab">
+        <span class="tab-icon">&#10070;</span><span>Topics</span>
+      </button>
+      <button class="tab" data-tab="saved" role="tab">
+        <span class="tab-icon">&#9733;</span><span>Saved</span>
+      </button>
+    </nav>
+
+    <section id="sheet" class="sheet" aria-hidden="true">
+      <div class="sheet-backdrop" data-close></div>
+      <article class="sheet-panel" role="dialog" aria-modal="true">
+        <div class="sheet-grab" data-close></div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </article>
+    </section>
+
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

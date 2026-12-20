@@ -1,0 +1,13 @@
+{
+  "name": "digest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personalized news reader (app-style PWA) with a live RSS feed endpoint.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
