@@ -1,0 +1,10 @@
+{
+  "sources": [
+    { "id": "bbc-world", "topic": "World", "source": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "enabled": true },
+    { "id": "bbc-tech", "topic": "Tech", "source": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "enabled": true },
+    { "id": "npr-science", "topic": "Science", "source": "NPR Science", "url": "https://feeds.npr.org/1007/rss.xml", "enabled": true },
+    { "id": "npr-health", "topic": "Health", "source": "NPR Health", "url": "https://feeds.npr.org/1128/rss.xml", "enabled": true },
+    { "id": "npr-business", "topic": "Business", "source": "NPR Business", "url": "https://feeds.npr.org/1006/rss.xml", "enabled": true },
+    { "id": "npr-arts", "topic": "Culture", "source": "NPR Arts", "url": "https://feeds.npr.org/1008/rss.xml", "enabled": true }
+  ]
+}

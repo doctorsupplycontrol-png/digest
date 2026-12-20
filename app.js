@@ -24,7 +24,7 @@
   // ---------- Persistent state ----------
   const KEY = "digest.v1";
   const state = Object.assign(
-    { topics: ["Tech", "Science"], saved: [], read: [], weights: {} },
+    { topics: ["Tech", "Science"], saved: [], read: [], weights: {}, sourceWeights: {} },
     JSON.parse(localStorage.getItem(KEY) || "{}")
   );
   const persist = () => localStorage.setItem(KEY, JSON.stringify(state));
@@ -61,16 +61,19 @@
   function score(a) {
     const topicBoost = state.topics.includes(a.topic) ? 10 : -100;
     const affinity = (state.weights[a.topic] || 0) * 2;
+    const sourceAffinity = (state.sourceWeights[a.source] || 0) * 3;
     const seen = state.read.includes(a.id) ? -15 : 0;
-    return topicBoost + affinity + seen;
+    return topicBoost + affinity + sourceAffinity + seen;
   }
   function rankedFeed() {
     return ARTICLES.filter((a) => state.topics.includes(a.topic))
       .sort((a, b) => score(b) - score(a));
   }
 
-  function bump(topic, amount) {
-    state.weights[topic] = (state.weights[topic] || 0) + amount;
+  // Learn from behavior: reading/saving raises both the topic and the specific source.
+  function bump(a, amount) {
+    state.weights[a.topic] = (state.weights[a.topic] || 0) + amount;
+    state.sourceWeights[a.source] = (state.sourceWeights[a.source] || 0) + amount;
     persist();
   }
 
@@ -126,7 +129,7 @@
   function openArticle(id) {
     const a = ARTICLES.find((x) => x.id === id);
     if (!a) return;
-    if (!state.read.includes(a.id)) { state.read.push(a.id); bump(a.topic, 1); }
+    if (!state.read.includes(a.id)) { state.read.push(a.id); bump(a, 1); }
     const saved = state.saved.includes(a.id);
     sheetBody.innerHTML = `
       <div class="meta"><span class="pill">${esc(a.topic)}</span><span>${esc(a.source)}</span><span>· ${a.minutes} min read</span></div>
@@ -185,7 +188,7 @@
         toast("Removed from Saved");
       } else {
         state.saved.push(id);
-        bump(a.topic, 2);
+        bump(a, 2);
         toast("Saved");
       }
       persist(); haptic();
